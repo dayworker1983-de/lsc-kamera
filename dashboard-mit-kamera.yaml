@@ -1,0 +1,17 @@
+type: "vertical-stack"
+cards:
+  - type: "picture-entity"
+    entity: "camera.lsc_smart_solar_outdoor_ptz_camera"
+    name: "Außenkamera"
+    camera_view: "auto"
+    show_state: false
+    tap_action:
+      action: "more-info"
+  - type: "button"
+    name: "Kamera aufwecken"
+    icon: "mdi:cctv"
+    tap_action:
+      action: "perform-action"
+      perform_action: "hassio.addon_start"
+      data:
+        addon: "local_lsc_camera_wake"
