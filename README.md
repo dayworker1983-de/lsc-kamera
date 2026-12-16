@@ -1,75 +1,86 @@
-# LSC Kamera aufwecken – Home Assistant App
+# LSC Kamera aufwecken
 
-Vorbereitet für Pierres Home Assistant OS (amd64) und die bereits am PC erfolgreich
-getestete Tuya-Solarkamera. Noch nicht auf Home Assistant installiert oder dort als
-Container getestet. Version 0.1.0 ist ein erster Teststand.
+Eine Home-Assistant-App zum zeitlich begrenzten Aufwecken einer kompatiblen
+Tuya-Solarkamera. Der Aufwecklauf kann über einen Knopf im Dashboard gestartet werden.
 
-Ein Start der App meldet sich bei Tuya Smart an, weckt genau die konfigurierte
-Kamera und hält nach erfolgreichem Verbindungsaufbau die Vorschau für die eingestellte Dauer offen (Standard: 90 Sekunden).
-Danach wird die Verbindung aufgeräumt und der App-Prozess beendet. Ohne erfolgreiche
-Verbindung läuft der Versuch insgesamt höchstens die eingestellte Dauer plus ungefähr 90 Sekunden, zuzüglich
-Verbindungsabbau. Ein App-Start weckt nur eine Kamera. Die App startet standardmäßig
-nicht beim Booten. Watchdog und automatischen Start bitte ausgeschaltet lassen.
+## Funktionen
 
-Das Kamerabild bleibt in der vorhandenen Tuya-Kamerakarte. Der Knopf kann direkt
-darunter in einen vertikalen Stapel eingefügt werden. Die App beendet nur ihre eigene
-Vorschau; ein anderweitig geöffnetes Livebild oder Bewegung kann die Kamera weiter
-wach halten. Eine sekundengenaue Abschaltung der Kamera selbst wird nicht erzwungen.
+- Anmeldung über ein Tuya-Smart-Konto.
+- Aufwecken einer Kamera über ihre Geräte-ID.
+- Einstellbare Aufweckdauer von 15 bis 600 Sekunden, standardmäßig 90 Sekunden.
+- Die Zeit zählt ab dem erfolgreichen Aufbau der Vorschau-Verbindung.
+- Automatisches Schließen der eigenen Verbindung nach Ablauf der Zeit.
 
-## Installation über ein Git-Repository
+Das Kamerabild wird weiterhin über die vorhandene Kamera-Integration angezeigt.
+Der Bildaufbau kann verzögert erfolgen. Andere geöffnete Livebilder oder
+Bewegungsereignisse können die Kamera auch nach Ende des Aufwecklaufs wach halten.
 
-Home Assistant erwartet ein klonbares Git-Repository, keine ZIP-Download-URL und
-keinen gewöhnlichen Synology-Freigabelink. Die Struktur dieses Ordners ist bereits
-vorbereitet: `repository.yaml` liegt im Stammverzeichnis, `lsc_camera_wake/` enthält
-die App. Diese Dateien können beispielsweise in ein eigenes GitHub-Repository.
-Zugangsdaten gehören ausschließlich später in die lokalen App-Optionen, niemals
-in das Repository. Auch die konkrete Kamera-ID lässt sich dort ändern.
+## Voraussetzungen
 
-In Home Assistant unter Einstellungen → Apps → App-Store → ⋮ → Repositories
-die URL des echten Git-Repositorys hinzufügen. Danach „LSC Kamera aufwecken“
-installieren. Der erste Build lädt Python und die festgelegten Paketversionen.
-Das wurde lokal auf Windows importiert und geprüft; ein Linux-Container-Build
-muss bei der ersten Installation noch verifiziert werden.
+- Home Assistant OS mit Unterstützung für Apps/Add-ons.
+- Ein amd64-System.
+- Ein Tuya-Smart-Konto mit einer eingebundenen Kamera.
 
-Bei Installation aus einem Git-Repository bekommt die App einen Repository-Präfix
-statt `local_`. Den tatsächlichen Slug aus der App-URL übernehmen und im Dashboard-
-Knopf anstelle von `local_lsc_camera_wake` eintragen. Im Aktionseditor kann die
-installierte App auch über die Auswahl für „App starten“ gewählt werden.
+Die App ist experimentell. Die Kompatibilität hängt von Kameramodell, Firmware
+und den von Tuya bereitgestellten Funktionen ab. Nicht jede Tuya-Kamera wird unterstützt.
 
-## Alternative: lokale Installation ohne Git-Hosting
+## Installation
 
-1. Offizielle App „Samba share“ installieren. Dort eigenen Benutzernamen und
-   ein Passwort setzen und die Freigabe `local_apps` (älter: `addons`) einschalten.
-2. Unter Windows im Explorer `\\192.168.178.76\local_apps` öffnen. Bei älteren
-   Versionen stattdessen `\\192.168.178.76\addons` verwenden.
-3. Nur den Ordner `lsc_camera_wake` samt Inhalt in diese Freigabe kopieren.
-4. Im Home-Assistant-App-Store oben rechts nach Updates suchen, dann neu laden.
-   Unter „Lokale Apps“ die „LSC Kamera aufwecken“ installieren.
+1. In Home Assistant **Einstellungen → Apps → App-Store** öffnen.
+2. Unter **⋮ → Repositories** die URL dieses Git-Repositorys hinzufügen.
+3. **LSC Kamera aufwecken** auswählen und installieren.
+4. Unter **Konfiguration** die unten beschriebenen Felder ausfüllen und speichern.
+5. Die App einmal starten und das Protokoll prüfen.
 
-## Einrichten und testen
+Beim ersten Installieren wird das Container-Image lokal gebaut. Das kann einige
+Minuten dauern. Änderungen an der Home-Assistant-Datei `configuration.yaml` sind
+nicht erforderlich.
 
-Unter Konfiguration Tuya-E-Mail und Tuya-Passwort lokal eintragen. Land ist die
-Ländervorwahl des Kontos (Deutschland: 49). Die Kamera-ID ist für Pierres Kamera
-bereits vorbelegt. „Aufweckdauer in Sekunden“ ist zwischen 15 und 600 einstellbar; Standard 90. Eine Änderung gilt beim nächsten Start. Passwort wird in den App-Optionen auf Home Assistant gespeichert;
-der Code gibt es nicht in Protokollen aus. Backups der App können diese Optionen
-enthalten.
+## Konfiguration
 
-Speichern, dann einmal Starten. Im Protokoll auf
-„Kamera ist wach. Aufweckverbindung bleibt 90 Sekunden aktiv.“ achten.
-Nach Ablauf muss die App wieder gestoppt sein. Erst nach diesem erfolgreichen Test
-den Inhalt von `dashboard-knopf.yaml` als manuelle Karte direkt unter die Kamera
-setzen. Alternativ `dashboard-mit-kamera.yaml` als fertigen Stapel verwenden.
-Bei Repository-Installation vorher den Slug wie oben beschrieben anpassen.
+| Feld | Bedeutung |
+| --- | --- |
+| Tuya-E-Mail | E-Mail-Adresse des Tuya-Smart-Kontos |
+| Tuya-Passwort | Passwort des Tuya-Smart-Kontos |
+| Ländervorwahl | Ländervorwahl des Kontos, beispielsweise `49` für Deutschland |
+| Kamera-ID | Virtuelle Geräte-ID der gewünschten Kamera aus der Tuya-App |
+| Aufweckdauer in Sekunden | Dauer der Vorschau-Verbindung, standardmäßig `90` |
+
+Die Zugangsdaten und Kamera-ID werden ausschließlich in den lokalen App-Optionen
+eingetragen. Sie gehören nicht in dieses Repository. Die App-Optionen werden auf
+Home Assistant gespeichert und können in dessen Backups enthalten sein.
+
+**Automatischen Start und Watchdog ausgeschaltet lassen:** Die App ist für einzelne
+Aufweckläufe vorgesehen und beendet sich nach jedem Lauf. Der Status „Gestoppt“
+ist nach einem abgeschlossenen Lauf normal.
+
+## Dashboard-Knopf
+
+In `dashboard-knopf.yaml` steht eine Beispielkarte. Vor dem Einfügen den Platzhalter
+`DEIN_APP_SLUG` durch den vollständigen Slug der installierten App ersetzen.
+Er enthält einen Repository-Präfix und endet auf `_lsc_camera_wake`.
+Alternativ im Dashboard einen Knopf mit der Aktion **App starten** anlegen und
+die installierte App auswählen. Den Knopf unter der gewünschten Kamera platzieren.
+
+## Ablauf und Protokoll
+
+Nach einem erfolgreichen Verbindungsaufbau erscheint im Protokoll eine Meldung wie:
+
+```text
+Kamera ist wach. Aufweckverbindung bleibt 90 Sekunden aktiv.
+```
+
+Anschließend endet die eigene Vorschau-Verbindung nach der eingestellten Dauer.
+Die tatsächliche Abschaltung der Kamera wird nicht erzwungen. Bei einem Fehler
+wird der Aufwecklauf beendet; das Gesamtzeitlimit beträgt die eingestellte Dauer
+plus 90 Sekunden, zuzüglich des Verbindungsabbaus.
 
 ## Herkunft
 
-Das getestete Aufweckverfahren und die Dateien `wake_tuya_camera.py` und
-`tuya_account.py` stammen aus:
-https://github.com/Niek/lsc-solar-ip-camera
+Das Tuya-Aufweckverfahren und die Dateien `wake_tuya_camera.py` und
+`tuya_account.py` basieren auf dem Projekt
+[LSC Solar Camera Toolkit](https://github.com/Niek/lsc-solar-ip-camera).
 
-Lokale Anpassung: Der dort unbegrenzte Vorschau-Wächter ruft hier `lifecycle.py`
-auf. `runner.py` liest lokale App-Optionen, begrenzt den Gesamtversuch und räumt
-bei einem Stoppsignal auf. Keine Firmware-Änderung, kein Mikrofonstream vom PC,
-keine Änderung an `configuration.yaml`. Dieses Paket ist für private lokale Tests
-vorbereitet. Vor einer öffentlichen Veröffentlichung die Lizenzlage der
-übernommenen Quelldateien klären; im Upstream wurde hier keine Lizenz zugesichert.
+Diese App ergänzt die Home-Assistant-Konfiguration, einen zeitlich begrenzten
+Vorschau-Wächter und die Behandlung von Stoppsignalen. Sie verändert keine
+Kamera-Firmware und stellt selbst keinen zusätzlichen Videostream bereit.

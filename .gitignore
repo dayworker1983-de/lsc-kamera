@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+options.json
+venv/
+.venv/
+*.log

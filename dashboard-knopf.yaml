@@ -1,12 +1,8 @@
 type: "button"
 name: "Kamera aufwecken"
 icon: "mdi:cctv"
-show_name: true
-show_icon: true
 tap_action:
   action: "perform-action"
   perform_action: "hassio.addon_start"
   data:
-    addon: "local_lsc_camera_wake"
-hold_action:
-  action: "none"
+    addon: "DEIN_APP_SLUG"
