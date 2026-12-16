@@ -1,0 +1,23 @@
+name: "LSC Kamera aufwecken"
+version: "0.1.0"
+slug: "lsc_camera_wake"
+description: "Weckt deine Tuya-Solarkamera für eine einstellbare Dauer auf."
+arch:
+  - "amd64"
+startup: "once"
+boot: "manual"
+init: true
+stage: "experimental"
+timeout: 20
+options:
+  email: ""
+  password: ""
+  country: "49"
+  device_id: "bf04326b682a17fb7cekfr"
+  duration_seconds: 90
+schema:
+  email: "str"
+  password: "password"
+  country: "str"
+  device_id: "str"
+  duration_seconds: "int(15,600)"

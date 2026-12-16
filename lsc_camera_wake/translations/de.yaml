@@ -1,0 +1,16 @@
+configuration:
+  email:
+    name: "Tuya-E-Mail"
+    description: "E-Mail-Adresse deines Tuya-Smart-Kontos."
+  password:
+    name: "Tuya-Passwort"
+    description: "Wird lokal in den App-Optionen gespeichert."
+  country:
+    name: "Ländervorwahl"
+    description: "Ländervorwahl des Kontos, für Deutschland 49."
+  device_id:
+    name: "Kamera-ID"
+    description: "Virtuelle Geräte-ID der Kamera in Tuya."
+  duration_seconds:
+    name: "Aufweckdauer in Sekunden"
+    description: "15 bis 600 Sekunden; Standard 90. Zählt ab erfolgreichem Aufbau der Livebild-Verbindung. Nach einer Änderung speichern; sie gilt beim nächsten Start."
